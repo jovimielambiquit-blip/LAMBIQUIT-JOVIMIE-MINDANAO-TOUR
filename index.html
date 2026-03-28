@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mindanao Travel Explorer</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="loginPage" class="loginPage">
+
+  <div class="loginCard">
+
+    <h2 id="formTitle">Login</h2>
+
+    <input id="name" placeholder="Full Name">
+    <input id="email" placeholder="Email">
+
+    <div class="passBox">
+      <input id="password" type="password" placeholder="Password">
+      <span onclick="togglePass()">👁</span>
+    </div>
+
+    <button onclick="enterSite()">Enter</button>
+
+    <p onclick="toggleMode()" id="toggle">Create Account</p>
+
+    <p id="error"></p>
+
+  </div>
+
+</div>
+
+<div id="mainSite" class="hidden">
+
+<!-- NAVIGATION (TOP RIGHT LIVING MENU) -->
+<nav class="navBar">
+
+  <div class="logo">🌴 Mindanao Explorer</div>
+
+  <div class="navLinks">
+    <a href="#dest">Destinations</a>
+    <a href="#stay">Stays</a>
+    <a href="#food">Food</a>
+    <a href="#book">Book</a>
+  </div>
+
+</nav>
+
+<header class="hero">
+  <h1>WELCOME TO MINDANAO TOUR</h1>
+  <p>Explore the breathtaking places of mindanao</p>
+</header>
+
+<section id="dest" class="section">
+
+<h2>Top Destinations</h2>
+
+<div class="cardGrid">
+
+  <div class="card" onclick="add('Daku, Siargao Island',3000)">
+    <img src="images/Daku, Siargao Island, Philippines (1).jpg">
+    <h3>Daku, Siargao Island</h3>
+    <p>₱3000/day</p>
+  </div>
+
+  <div class="card" onclick="add('Mount Apo',2800)">
+    <img src="images/Mt_ Apo ♥️.jpg">
+    <h3>Mount Apo</h3>
+    <p>₱2800/day</p>
+  </div>
+
+  <div class="card" onclick="add('Enchanted River',2500)">
+    <img src="images/Enchanted River 2.jpg">
+    <h3>Enchanted River</h3>
+    <p>₱2500/day</p>
+  </div>
+
+</div>
+
+</section>
+
+<section id="stay" class="section">
+
+<h2>Stays & Rooms</h2>
+
+<div class="cardGrid">
+
+  <div class="card" onclick="add('Standard Room',2000)">
+    <img src="images/STANDARD ROOM.jpg">
+    <h3>Standard Room</h3>
+    <p>₱2000</p>
+  </div>
+
+  <div class="card" onclick="add('Deluxe Room',3500)">
+    <img src="images/DELUXE ROOM.jpg">
+    <h3>Deluxe Room</h3>
+    <p>₱3500</p>
+  </div>
+
+  <div class="card" onclick="add('VIP Luxury Penthouse',5000)">
+    <img src="images/VIP Luxury Penthouse.jpg">
+    <h3>VIP Luxury Penthouse</h3>
+    <p>₱5000</p>
+  </div>
+
+</div>
+
+</section>
+
+<section id="food" class="section">
+
+<h2>Food Experience</h2>
+
+<div class="cardGrid">
+
+  <div class="card" onclick="add('chicken adobo',180)">
+    <img src="images/chicken adobo.jpg">
+    <h3>chicken adobo</h3>
+    <p>₱180</p>
+  </div>
+
+  <div class="card" onclick="add('Seafood Platter',350)">
+    <img src="images/Seafood Platter.jpg">
+    <h3>Seafood Platter</h3>
+    <p>₱350</p>
+  </div>
+
+  <div class="card" onclick="add('Grilled Shrimp',200)">
+    <img src="images/grilled shrimp.jpg">
+    <h3>Grilled Shrimp</h3>
+    <p>₱200</p>
+  </div>
+
+</div>
+
+</section>
+
+<section id="book" class="bookingSection">
+
+<h2>Book Your Trip</h2>
+
+<div class="bookingCard">
+
+  <input id="bname" placeholder="Full Name">
+  <input id="bemail" placeholder="Email">
+  <input id="bcontact" placeholder="Contact Number">
+  <input id="bdate" type="date">
+  <input id="bpersons" placeholder="Number of Persons">
+
+  <select id="payment">
+    <option value="">Select Payment</option>
+    <option>GCash</option>
+    <option>Maya</option>
+  </select>
+
+  <img id="qr" class="qr">
+
+  <button onclick="confirm()">Confirm Booking</button>
+
+  <p id="bookError"></p>
+
+</div>
+
+</section>
+
+<section class="summary">
+
+<h2>Your Selection</h2>
+<div id="items"></div>
+<h3 id="total">Total: ₱0</h3>
+
+</section>
+
+<section id="receipt" class="receipt hidden">
+  <h2>Receipt</h2>
+  <div id="summary"></div>
+  <h3 id="finalTotal"></h3>
+  <p id="code"></p>
+  <button onclick="done()">Finish</button>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
